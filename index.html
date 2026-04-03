@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SF Eats | Asian-Inspired Dining Guide</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #c9463d;
+            --primary-dark: #a33830;
+            --gold: #d4a853;
+            --cream: #faf7f2;
+            --charcoal: #2d2d2d;
+            --text: #4a4a4a;
+            --text-light: #777;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--charcoal) 0%, #1a1a1a 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a853' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero-tagline {
+            font-size: 1.1rem;
+            color: rgba(255,255,255,0.8);
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero-description {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.7);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        /* Decorative Elements */
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .divider span {
+            color: var(--gold);
+            font-size: 1.5rem;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            width: 60px;
+            height: 1px;
+            background: var(--gold);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--charcoal);
+            margin-bottom: 10px;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Restaurant Grid */
+        .restaurant-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .restaurant-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .restaurant-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+        }
+
+        .card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .card-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 80px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.4));
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            z-index: 1;
+        }
+
+        .card-content {
+            padding: 25px;
+        }
+
+        .card-cuisine {
+            color: var(--gold);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+        .card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--charcoal);
+            margin-bottom: 10px;
+        }
+
+        .card-description {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .card-location {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+
+        .card-location svg {
+            width: 16px;
+            height: 16px;
+            fill: var(--primary);
+        }
+
+        .card-price {
+            color: var(--charcoal);
+            font-weight: 600;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 15px;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.9rem;
+            transition: gap 0.3s ease;
+        }
+
+        .card-link:hover {
+            gap: 12px;
+        }
+
+        .card-link svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        /* Featured Card (House of Prime Rib - special styling) */
+        .restaurant-card.featured {
+            grid-column: span 1;
+            background: linear-gradient(135deg, var(--charcoal) 0%, #1a1a1a 100%);
+            color: white;
+        }
+
+        .restaurant-card.featured .card-content {
+            color: white;
+        }
+
+        .restaurant-card.featured .card-title {
+            color: white;
+        }
+
+        .restaurant-card.featured .card-description {
+            color: rgba(255,255,255,0.8);
+        }
+
+        .restaurant-card.featured .card-meta {
+            border-top-color: rgba(255,255,255,0.2);
+        }
+
+        .restaurant-card.featured .card-location {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .restaurant-card.featured .card-price {
+            color: var(--gold);
+        }
+
+        .restaurant-card.featured .card-link {
+            color: var(--gold);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--charcoal);
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        footer p {
+            font-size: 0.9rem;
+        }
+
+        footer .heart {
+            color: var(--primary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .restaurant-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 60px 20px;
+            }
+
+            .container {
+                padding: 40px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div class="hero-content">
+            <p class="hero-tagline">San Francisco</p>
+            <h1>SF <span>Eats</span></h1>
+            <div class="divider"><span>味</span></div>
+            <p class="hero-description">A curated guide to the city's finest Asian-inspired dining experiences and iconic establishments.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="section-header">
+            <h2>The Collection</h2>
+            <p>Hand-picked favorites that define San Francisco dining</p>
+        </div>
+
+        <div class="restaurant-grid">
+            <!-- San Ho Won -->
+            <article class="restaurant-card">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1590301157890-4810ed352733?w=600&h=400&fit=crop');">
+                    <span class="card-badge">Korean</span>
+                </div>
+                <div class="card-content">
+                    <p class="card-cuisine">Modern Korean</p>
+                    <h3 class="card-title">San Ho Won</h3>
+                    <p class="card-description">Elevated Korean cuisine from the team behind Flour + Water. Wood-fired meats, banchan spreads, and innovative takes on traditional dishes in a stunning space.</p>
+                    <div class="card-meta">
+                        <span class="card-location">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            Mission District
+                        </span>
+                        <span class="card-price">$$$$</span>
+                    </div>
+                    <a href="https://www.sanhowonsf.com/" target="_blank" class="card-link">
+                        View Restaurant
+                        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    </a>
+                </div>
+            </article>
+
+            <!-- House of Prime Rib -->
+            <article class="restaurant-card featured">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=600&h=400&fit=crop');">
+                    <span class="card-badge">Iconic</span>
+                </div>
+                <div class="card-content">
+                    <p class="card-cuisine">American Classic</p>
+                    <h3 class="card-title">House of Prime Rib</h3>
+                    <p class="card-description">SF's legendary prime rib institution since 1949. Carved tableside from gleaming silver carts, served with Yorkshire pudding, creamed spinach, and old-school elegance.</p>
+                    <div class="card-meta">
+                        <span class="card-location">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            Nob Hill
+                        </span>
+                        <span class="card-price">$$$</span>
+                    </div>
+                    <a href="https://houseofprimerib.net/" target="_blank" class="card-link">
+                        View Restaurant
+                        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Mister Jiu's -->
+            <article class="restaurant-card">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1563245372-f21724e3856d?w=600&h=400&fit=crop');">
+                    <span class="card-badge">Michelin ⭐</span>
+                </div>
+                <div class="card-content">
+                    <p class="card-cuisine">Contemporary Chinese</p>
+                    <h3 class="card-title">Mister Jiu's</h3>
+                    <p class="card-description">James Beard Award-winning Chef Brandon Jiu reimagines Chinese-American cuisine. Located in a historic Chinatown banquet hall with California-driven tasting menus.</p>
+                    <div class="card-meta">
+                        <span class="card-location">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            Chinatown
+                        </span>
+                        <span class="card-price">$$$$</span>
+                    </div>
+                    <a href="https://www.misterjius.com/" target="_blank" class="card-link">
+                        View Restaurant
+                        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Hinodeya Ramen -->
+            <article class="restaurant-card">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&h=400&fit=crop');">
+                    <span class="card-badge">Japanese</span>
+                </div>
+                <div class="card-content">
+                    <p class="card-cuisine">Ramen</p>
+                    <h3 class="card-title">Hinodeya Ramen</h3>
+                    <p class="card-description">Authentic Japanese ramen with delicate dashi-based broths. Their signature shio ramen and udon are made fresh daily using traditional techniques.</p>
+                    <div class="card-meta">
+                        <span class="card-location">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            Japantown
+                        </span>
+                        <span class="card-price">$$</span>
+                    </div>
+                    <a href="https://www.hinodeya.us/" target="_blank" class="card-link">
+                        View Restaurant
+                        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Dumpling Home -->
+            <article class="restaurant-card">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1496116218417-1a781b1c416c?w=600&h=400&fit=crop');">
+                    <span class="card-badge">Chinese</span>
+                </div>
+                <div class="card-content">
+                    <p class="card-cuisine">Shanghainese</p>
+                    <h3 class="card-title">Dumpling Home</h3>
+                    <p class="card-description">Hand-pulled noodles and xiao long bao made fresh in-house. Watch the dumpling masters work their magic through the open kitchen window.</p>
+                    <div class="card-meta">
+                        <span class="card-location">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            SoMa
+                        </span>
+                        <span class="card-price">$$</span>
+                    </div>
+                    <a href="https://www.dumplinghome.com/" target="_blank" class="card-link">
+                        View Restaurant
+                        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Nobu -->
+            <article class="restaurant-card">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&h=400&fit=crop');">
+                    <span class="card-badge">World Famous</span>
+                </div>
+                <div class="card-content">
+                    <p class="card-cuisine">Japanese Fusion</p>
+                    <h3 class="card-title">Nobu Palo Alto</h3>
+                    <p class="card-description">Chef Nobu Matsuhisa's iconic Japanese-Peruvian fusion. Black cod miso, yellowtail jalapeño, and omakase experiences that defined modern Japanese dining.</p>
+                    <div class="card-meta">
+                        <span class="card-location">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            Palo Alto
+                        </span>
+                        <span class="card-price">$$$$</span>
+                    </div>
+                    <a href="https://www.noburestaurants.com/paloalto" target="_blank" class="card-link">
+                        View Restaurant
+                        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    </a>
+                </div>
+            </article>
+
+            <!-- Bon Appétit Management -->
+            <article class="restaurant-card">
+                <div class="card-image" style="background-image: url('https://images.unsplash.com/photo-1555126634-323283e090fa?w=600&h=400&fit=crop');">
+                    <span class="card-badge">Thai</span>
+                </div>
+                <div class="card-content">
+                    <p class="card-cuisine">Thai</p>
+                    <h3 class="card-title">Kin Khao</h3>
+                    <p class="card-description">Michelin-starred Thai from Chef Pim Techamuanvivit. Bold, authentic flavors with dishes like khao soi and green curry that earned national acclaim.</p>
+                    <div class="card-meta">
+                        <span class="card-location">
+                            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                            Union Square
+                        </span>
+                        <span class="card-price">$$$</span>
+                    </div>
+                    <a href="https://www.kinkhao.com/" target="_blank" class="card-link">
+                        View Restaurant
+                        <svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+                    </a>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <p>Made with <span class="heart">♥</span> in San Francisco</p>
+    </footer>
+</body>
+</html>
